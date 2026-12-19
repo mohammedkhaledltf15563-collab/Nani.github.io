@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لناني، تحت قمرٍ واحد</title>
+<meta name="claude:search" content="صفحة هدية شخصية بالعربية لفتاة تحب القمر والنجوم والقراءة والطبيعة والهايكنج. في أعلاها قمر يعرض طور القمر الحقيقي اليوم ويمكن تحريكه عبر الأطوار، ثم سماء تُرسم فيها كوكبة خاصة، ورفّ قراءة، ودرب جبلي يظهر مع التمرير. تصميم ليلي هادئ.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --night:#070b14; --dusk:#121a2e; --bone:#ece6d2; --mist:#9aa6bd; --pine:#7da38b; --lamp:#e0b56c;
+  --display:"Reem Kufi","Noto Kufi Arabic",system-ui,sans-serif;
+  --body:"Amiri","Noto Naskh Arabic","Times New Roman",serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--night);color:var(--bone);font-family:var(--body);font-size:1.25rem;line-height:1.9}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+section{max-width:46rem;margin:0 auto;padding:6rem 1.5rem}
+h1,h2{font-family:var(--display);font-weight:500;margin:0;line-height:1.3}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:.6rem}
+p{margin:.4rem 0 1.2rem;max-width:34rem}
+.muted{color:var(--mist)}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:3rem}
+.hero h1{font-size:clamp(2.6rem,9vw,4.4rem);letter-spacing:.02em}
+.quote{max-width:24rem;margin:.6rem auto 2.2rem;color:var(--mist)}
+#moon{width:min(72vw,340px);height:auto;display:block;filter:drop-shadow(0 0 calc(10px + var(--glow,20) * 1.4px) rgba(236,230,210,.35))}
+.phase{font-family:var(--display);font-size:1.35rem;margin:1.4rem 0 .1rem}
+.pct{color:var(--mist);font-size:1rem;margin:0 0 1rem}
+.ctl{display:flex;align-items:center;gap:1rem;width:min(86vw,340px)}
+input[type=range]{flex:1;accent-color:var(--bone);height:2rem}
+button{font:inherit;font-family:var(--display);font-size:.95rem;color:var(--bone);background:transparent;border:1px solid rgba(236,230,210,.4);border-radius:999px;padding:.35rem 1.1rem;cursor:pointer}
+button:hover{background:rgba(236,230,210,.1)}
+
+/* sky */
+.skybox{border:1px solid rgba(154,166,189,.25);border-radius:6px;background:linear-gradient(#0b1224,#0d1a2c);touch-action:manipulation}
+.skybox svg{display:block;width:100%;height:auto;cursor:crosshair}
+.row{display:flex;gap:1rem;align-items:center;margin-top:.8rem}
+
+/* reading */
+.nook{border-inline-start:3px solid var(--lamp);padding:.6rem 1.4rem;background:linear-gradient(to left,rgba(224,181,108,.08),transparent 70%)}
+form{display:flex;gap:.6rem;margin:1rem 0}
+input[type=text]{flex:1;min-width:0;font:inherit;font-size:1.1rem;color:var(--bone);background:rgba(18,26,46,.8);border:1px solid rgba(154,166,189,.35);border-radius:6px;padding:.4rem .8rem}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px solid rgba(154,166,189,.18)}
+li button{border:0;padding:0 .4rem;color:var(--mist)}
+
+/* trail */
+.trail{position:relative}
+.trail svg{display:block;width:100%;height:auto;margin-top:1rem}
+#path{fill:none;stroke:var(--lamp);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+
+.end{text-align:center;padding-bottom:9rem}
+.end p{margin-inline:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main>
+<section class="hero">
+  <h1>ناني</h1>
+  <p class="quote">«في اتساع هذا الكون، أستمتع بالرحلة ولا أتشبث بشيء.»</p>
+  <svg id="moon" viewBox="0 0 200 200" role="img" aria-label="القمر">
+    <defs><clipPath id="clip"><path id="litc"/></clipPath></defs>
+    <circle cx="100" cy="100" r="90" fill="#131a2b" stroke="rgba(154,166,189,.25)"/>
+    <path id="lit" fill="#ece6d2"/>
+    <g clip-path="url(#clip)" fill="#cfc8b2" opacity=".65">
+      <circle cx="75" cy="70" r="16"/><circle cx="125" cy="110" r="22"/><circle cx="88" cy="132" r="10"/><circle cx="118" cy="62" r="8"/><circle cx="60" cy="108" r="7"/>
+    </g>
+  </svg>
+  <p class="phase" id="pname"></p>
+  <p class="pct" id="ppct"></p>
+  <p class="pct" id="pnext" style="margin-top:-.6rem"></p>
+  <div class="ctl" dir="ltr">
+    <input type="range" id="slider" min="0" max="1000" value="0" aria-label="طور القمر">
+    <button id="today" type="button">اليوم</button>
+  </div>
+</section>
+
+<section>
+  <h2>سماؤكِ</h2>
+  <p class="muted">انقري على أي مكان لتضعي نجمة. كل نجمة تتصل بالتي قبلها، وهكذا تصنعين كوكبتك الخاصة.</p>
+  <div class="skybox"><svg id="sky" viewBox="0 0 600 320" aria-label="مساحة لرسم كوكبة"><g id="lines"></g><g id="dots"></g><text id="ctitle" x="300" y="304" text-anchor="middle" fill="#9aa6bd" font-size="18" style="font-family:var(--display);pointer-events:none"></text></svg></div>
+  <div class="row"><input type="text" id="cname" maxlength="30" placeholder="سمّي كوكبتك" aria-label="اسم الكوكبة"><button id="clear" type="button">امسحي السماء</button><span class="muted" id="count"></span></div>
+</section>
+
+<section>
+  <h2>ركنُ القراءة</h2>
+  <div class="nook">
+    <p>لبعض الكتب مكان واحد: ضوء خافت، وليلة طويلة، ولا أحد ينتظر منك شيئًا.</p>
+  </div>
+  <form id="bookform"><input type="text" id="book" placeholder="كتاب تريدين قراءته" aria-label="اسم كتاب"><button type="submit">أضيفي</button></form>
+  <ul id="books"></ul>
+</section>
+
+<section class="trail">
+  <h2>الدرب</h2>
+  <p class="muted">كلما نزلتِ في الصفحة، تقدّم الدرب خطوة نحو القمة.</p>
+  <svg viewBox="0 0 600 260" aria-label="درب جبلي" role="img">
+    <path d="M0 260 L0 170 L90 110 L150 150 L260 60 L340 130 L430 80 L520 140 L600 100 L600 260Z" fill="#0f1a2a"/>
+    <path d="M0 260 L0 210 L110 160 L200 200 L320 130 L420 190 L520 150 L600 190 L600 260Z" fill="#0a1220"/>
+    <path id="path" pathLength="1" d="M40 250 C120 230 90 200 170 195 C250 190 230 150 300 140 C360 130 330 100 392 92 C440 86 430 66 470 52"/>
+    <circle cx="470" cy="52" r="5" fill="var(--bone)"/>
+    <text id="peak" x="470" y="36" text-anchor="middle" fill="#ece6d2" font-size="16" style="font-family:var(--display);opacity:0;transition:opacity .6s">القمة</text>
+  </svg>
+</section>
+
+<section class="end">
+  <h2>إلى ناني</h2>
+  <p>هذه الصفحة صغيرة، لكنها مصنوعة على قياس ما تحبينه: القمر، والنجوم، والكتب، والدروب الطويلة. افتحيها كلما أردتِ أن تنظري إلى السماء.</p>
+</section>
+</main>
+
+<script>
+(function(){
+  /* moon */
+  var R=90,C=100,TAU=Math.PI*2;
+  var names=["محاق","هلال متزايد","تربيع أول","أحدب متزايد","بدر","أحدب متناقص","تربيع أخير","هلال متناقص"];
+  function livePhase(){var d=Date.now()/86400000+2440587.5-2451550.1;var p=(d/29.530588853)%1;return p<0?p+1:p}
+  function render(p){
+    var c=Math.cos(TAU*p),rx=R*Math.abs(c),waxing=p<.5,sweepL,sweepT;
+    if(waxing){sweepL=1;sweepT=c>0?0:1}else{sweepL=0;sweepT=c>0?1:0}
+    var d="M"+C+" "+(C-R)+" A"+R+" "+R+" 0 0 "+sweepL+" "+C+" "+(C+R)+" A"+rx.toFixed(2)+" "+R+" 0 0 "+sweepT+" "+C+" "+(C-R)+"Z";
+    document.getElementById("lit").setAttribute("d",d);
+    document.getElementById("litc").setAttribute("d",d);
+    var k=(1-c)/2;
+    document.getElementById("moon").style.setProperty("--glow",(k*30).toFixed(1));
+    document.getElementById("pname").textContent=names[Math.round(p*8)%8];
+    document.getElementById("ppct").textContent="مضاءٌ "+Math.round(k*100)+"٪";
+  }
+  var slider=document.getElementById("slider");
+  function toToday(){var p=livePhase();slider.value=Math.round(p*1000);render(p)}
+  slider.addEventListener("input",function(){render(slider.value/1000)});
+  document.getElementById("today").addEventListener("click",toToday);
+  toToday();
+  (function(){var l=livePhase(),syn=29.530588853,f=Math.round((((.5-l)%1+1)%1)*syn),n=Math.round((((1-l)%1+1)%1)*syn);
+    document.getElementById("pnext").textContent=(f<1?"البدر الليلة تقريبًا":"البدر القادم بعد "+f+" يوم")+"، والمحاق بعد "+n+" يوم"})();
+
+  /* starfield */
+  var cv=document.getElementById("stars"),cx=cv.getContext("2d"),S=[],w,h,sh=null,nx=5000;
+  var still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function size(){var r=devicePixelRatio||1;w=innerWidth;h=innerHeight;cv.width=w*r;cv.height=h*r;cx.setTransform(r,0,0,r,0,0);
+    S=[];for(var i=0;i<150;i++)S.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.2+.3,o:Math.random()*TAU,s:Math.random()*.0015+.0004})}
+  function draw(t){cx.clearRect(0,0,w,h);
+    for(var i=0;i<S.length;i++){var s=S[i],a=.35+.4*Math.sin(t*s.s+s.o);
+      cx.globalAlpha=Math.max(.1,a);cx.fillStyle="#ece6d2";cx.beginPath();cx.arc(s.x,s.y,s.r,0,TAU);cx.fill()}
+    if(!still){
+      if(!sh&&t>nx)sh={x:Math.random()*w*.7+w*.3,y:Math.random()*h*.4,l:0};
+      if(sh){sh.l++;var k=sh.l/45,x=sh.x-k*240,y=sh.y+k*100,g=cx.createLinearGradient(x,y,x+80,y-33);
+        g.addColorStop(0,"rgba(236,230,210,.95)");g.addColorStop(1,"rgba(236,230,210,0)");
+        cx.globalAlpha=1;cx.strokeStyle=g;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+80,y-33);cx.stroke();
+        if(sh.l>45){sh=null;nx=t+9000+Math.random()*9000}}
+      requestAnimationFrame(draw)}}
+  addEventListener("resize",function(){size();if(still)draw(0)});
+  size();draw(0);
+
+  /* constellation */
+  var sky=document.getElementById("sky"),dots=document.getElementById("dots"),lines=document.getElementById("lines"),pts=[],NS="http://www.w3.org/2000/svg";
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+  function count(){document.getElementById("count").textContent=pts.length?pts.length+" نجوم":""}
+  sky.addEventListener("click",function(e){
+    if(pts.length>=12)return;
+    var b=sky.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*600,y=(e.clientY-b.top)/b.height*320;
+    if(pts.length){var q=pts[pts.length-1];lines.appendChild(el("line",{x1:q[0],y1:q[1],x2:x,y2:y,stroke:"#9aa6bd","stroke-width":1.2,"stroke-opacity":.7}))}
+    dots.appendChild(el("circle",{cx:x,cy:y,r:4,fill:"#ece6d2"}));
+    dots.appendChild(el("circle",{cx:x,cy:y,r:9,fill:"#ece6d2","fill-opacity":.12}));
+    pts.push([x,y]);count();saveSky();
+  });
+  document.getElementById("clear").addEventListener("click",function(){pts=[];dots.innerHTML="";lines.innerHTML="";count();saveSky()});
+
+  var cname=document.getElementById("cname"),ctitle=document.getElementById("ctitle");
+  function saveSky(){try{localStorage.setItem("nani-sky",JSON.stringify({p:pts,n:cname.value}))}catch(e){}}
+  try{var sv=JSON.parse(localStorage.getItem("nani-sky")||"null");
+    if(sv){(sv.p||[]).slice(0,12).forEach(function(q){
+      if(pts.length){var l=pts[pts.length-1];lines.appendChild(el("line",{x1:l[0],y1:l[1],x2:q[0],y2:q[1],stroke:"#9aa6bd","stroke-width":1.2,"stroke-opacity":.7}))}
+      dots.appendChild(el("circle",{cx:q[0],cy:q[1],r:4,fill:"#ece6d2"}));
+      dots.appendChild(el("circle",{cx:q[0],cy:q[1],r:9,fill:"#ece6d2","fill-opacity":.12}));
+      pts.push(q)});
+      cname.value=sv.n||"";ctitle.textContent=cname.value;count()}}catch(e){}
+  cname.addEventListener("input",function(){ctitle.textContent=cname.value;saveSky()});
+
+  /* reading list */
+  var books=[],ul=document.getElementById("books");
+  try{books=JSON.parse(localStorage.getItem("nani-books")||"[]")}catch(e){books=[]}
+  function save(){try{localStorage.setItem("nani-books",JSON.stringify(books))}catch(e){}}
+  function list(){ul.innerHTML="";books.forEach(function(t,i){
+    var li=document.createElement("li"),s=document.createElement("span"),b=document.createElement("button");
+    s.textContent=t;b.type="button";b.textContent="حذف";b.setAttribute("aria-label","حذف "+t);
+    b.addEventListener("click",function(){books.splice(i,1);save();list()});
+    li.appendChild(s);li.appendChild(b);ul.appendChild(li)})}
+  document.getElementById("bookform").addEventListener("submit",function(e){
+    e.preventDefault();var i=document.getElementById("book"),v=i.value.trim();
+    if(v&&books.length<30){books.push(v);i.value="";save();list()}});
+  list();
+
+  /* trail follows scroll */
+  var path=document.getElementById("path"),trail=document.querySelector(".trail"),peak=document.getElementById("peak");
+  function step(){var r=trail.getBoundingClientRect(),v=(innerHeight-r.top)/(innerHeight+r.height*.2);
+    var q=Math.min(1,Math.max(0,v));path.style.strokeDashoffset=1-q;peak.style.opacity=q>.97?1:0}
+  addEventListener("scroll",step,{passive:true});addEventListener("resize",step);step();
+})();
+</script>
+</body>
+</html>
